@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Caraboni | Caraboni Web Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y micro-animaciones */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .link-card {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .link-card:hover {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .link-card:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        /* Fondo sutil de cuadrícula estilo tech */
+        .bg-grid-dark {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .bg-grid-light {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Scrollbar discreta */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 bg-grid-light dark:bg-grid-dark flex flex-col items-center justify-between py-8 px-4 sm:px-6 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950">
+
+    <!-- Contenedor Principal Centrado estilo Linktree -->
+    <main class="w-full max-w-lg mx-auto flex flex-col items-center animate-fade-in">
+        
+        <!-- Barra Superior: Botones de Acción Rápida (QR, Compartir, Tema) -->
+        <header class="w-full flex items-center justify-between mb-6">
+            <button onclick="openModal('qrModal')" aria-label="Mostrar código QR" class="p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-2 text-xs font-medium">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Código QR</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <button onclick="shareProfile()" aria-label="Compartir perfil" class="p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" title="Compartir enlace">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleTheme()" id="themeToggle" aria-label="Cambiar tema oscuro o claro" class="p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" title="Cambiar tema">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Perfil / Cabecera del Estudio -->
+        <section class="flex flex-col items-center text-center mb-8 w-full">
+            <!-- Logo Geométrico Minimalista (inspirado en tu tarjeta) -->
+            <div class="relative mb-4 group">
+                <div class="w-24 h-24 rounded-2xl bg-zinc-950 dark:bg-zinc-900 border-2 border-zinc-800 dark:border-zinc-700 shadow-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <svg class="w-12 h-12 text-white" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polyline points="32,6 32,32 54,19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <line x1="32" y1="32" x2="10" y2="19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="32" cy="32" r="3" fill="currentColor"/>
+                    </svg>
+                </div>
+                <!-- Indicador activo -->
+                <span class="absolute -bottom-1 -right-1 flex h-4 w-4">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white dark:border-zinc-950"></span>
+                </span>
+            </div>
+
+            <!-- Nombre de Marca y Titular -->
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-1">
+                Caraboni Web Studio
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1">
+                Eduardo Caraboni
+            </h1>
+            <p class="text-sm font-medium text-zinc-600 dark:text-zinc-300 mb-3">
+                Desarrollador Web &bull; Encargado de Proyectos
+            </p>
+
+            <!-- Badge de Disponibilidad -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-4">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Disponible para nuevos proyectos
+            </div>
+
+            <!-- Bio Corta -->
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
+                Lidero un equipo multidisciplinario de <strong class="font-semibold text-zinc-900 dark:text-zinc-200">diseñadores digitales UI/UX</strong> y <strong class="font-semibold text-zinc-900 dark:text-zinc-200">programadores Full Stack</strong>. Creamos desde cartas digitales QR y <strong class="font-semibold text-zinc-900 dark:text-zinc-200">tiendas online con carrito de compras</strong> hasta plataformas web seguras y escalables.
+            </p>
+        </section>
+
+        <!-- Lista de Enlaces Principales estilo Linktree -->
+        <section class="w-full space-y-3.5 mb-8">
+            
+            <!-- Enlace 1: WhatsApp Directo (Destacado) -->
+            <a href="https://wa.me/56992740257?text=Hola%20Eduardo,%20vi%20tu%20perfil%20de%20Caraboni%20Web%20Studio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20sitio%20web%20para%20mi%20negocio." 
+               target="_blank" rel="noopener noreferrer"
+               class="link-card group w-full p-4 rounded-2xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-lg flex items-center justify-between border border-zinc-900 dark:border-white">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 dark:bg-zinc-900/10 flex items-center justify-center shrink-0">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-bold text-sm sm:text-base">Cotizar Proyecto por WhatsApp</div>
+                        <div class="text-xs opacity-80">Respuesta rápida &bull; Asesoría gratuita</div>
+                    </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+            <!-- Enlace 2: Servicios y Soluciones (Abre Modal) -->
+            <button onclick="openModal('servicesModal')"
+               class="link-card group w-full p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center shrink-0">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-semibold text-sm sm:text-base">Servicios y Soluciones Digitales</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400">Tiendas Online, UI/UX, Full Stack y QR</div>
+                    </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-zinc-400 group-hover:translate-x-0.5 transition-transform"></i>
+            </button>
+
+            <!-- Enlace 3: Enviar Correo Electrónico -->
+            <a href="mailto:eduardocaraboni@gmail.com?subject=Consulta%20Desarrollo%20Web%20-%20Caraboni%20Web%20Studio"
+               class="link-card group w-full p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 flex items-center justify-center shrink-0">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-semibold text-sm sm:text-base">Enviar Correo Electrónico</div>
+                        <div class="text-xs text-zinc-500 dark:text-zinc-400 font-mono">eduardocaraboni@gmail.com</div>
+                    </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+            <!-- Acciones Rápidas de Copiado en 2 Columnas -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="copyToClipboard('+56992740257', 'Teléfono copiado al portapapeles')"
+                        class="link-card p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm font-medium">
+                    <i data-lucide="copy" class="w-4 h-4 text-zinc-500"></i>
+                    <span>Copiar Teléfono</span>
+                </button>
+                <button onclick="copyToClipboard('eduardocaraboni@gmail.com', 'Correo copiado al portapapeles')"
+                        class="link-card p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm font-medium">
+                    <i data-lucide="at-sign" class="w-4 h-4 text-zinc-500"></i>
+                    <span>Copiar Correo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Barra de Redes Sociales y Contacto Directo -->
+        <footer class="w-full flex flex-col items-center gap-4 pt-2 border-t border-zinc-200/80 dark:border-zinc-800/80">
+            <div class="flex items-center justify-center gap-3">
+                <a href="https://wa.me/56992740257" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:scale-110 transition-all">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                </a>
+                <a href="mailto:eduardocaraboni@gmail.com" aria-label="Email" class="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:scale-110 transition-all">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                </a>
+                <a href="#github" onclick="event.preventDefault(); copyToClipboard('https://github.com', 'Enlace de GitHub copiado')" aria-label="GitHub" class="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:scale-110 transition-all">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+                <a href="#linkedin" onclick="event.preventDefault(); copyToClipboard('https://linkedin.com', 'Enlace de LinkedIn copiado')" aria-label="LinkedIn" class="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:scale-110 transition-all">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                </a>
+                <a href="#instagram" onclick="event.preventDefault(); copyToClipboard('https://instagram.com', 'Enlace de Instagram copiado')" aria-label="Instagram" class="p-3 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:scale-110 transition-all">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                </a>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-500 text-center">
+                &copy; 2026 Caraboni Web Studio &bull; Concepción, Chile
+            </p>
+        </footer>
+    </main>
+
+    <!-- ================= MODALES INTERACTIVOS ================= -->
+
+    <!-- Modal 1: Servicios y Soluciones -->
+    <div id="servicesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'servicesModal')">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-zinc-200 dark:border-zinc-800">
+                <div>
+                    <h2 class="text-lg font-bold">Nuestros Servicios</h2>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400">Equipo multidisciplinario (Informáticos y Diseñadores)</p>
+                </div>
+                <button onclick="closeModal('servicesModal')" class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+                <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 sm:col-span-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-zinc-900 dark:text-white"></i>
+                        <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold">Destacado</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">Tiendas Online / E-Commerce</h3>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Catálogos autoadministrables con carrito de compras, gestión de stock, envíos y pasarelas de pago integradas (Webpay, MercadoPago, transferencia) listas para vender 24/7.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                    <i data-lucide="pen-tool" class="w-5 h-5 mb-2.5 text-zinc-900 dark:text-white"></i>
+                    <h3 class="font-bold text-sm mb-1">Diseño Digital y UI/UX</h3>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Sitios modernos, atractivos y 100% responsivos enfocados en convertir visitantes en clientes.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                    <i data-lucide="code-2" class="w-5 h-5 mb-2.5 text-zinc-900 dark:text-white"></i>
+                    <h3 class="font-bold text-sm mb-1">Programación Full Stack</h3>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Sistemas rápidos, robustos y a medida desarrollados con tecnologías modernas.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                    <i data-lucide="qr-code" class="w-5 h-5 mb-2.5 text-zinc-900 dark:text-white"></i>
+                    <h3 class="font-bold text-sm mb-1">Cartas Digitales y QR</h3>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Menús interactivos y plataformas ágiles fáciles de actualizar para restaurantes y locales.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                    <i data-lucide="shield-check" class="w-5 h-5 mb-2.5 text-zinc-900 dark:text-white"></i>
+                    <h3 class="font-bold text-sm mb-1">Ciberseguridad y Escala</h3>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Código seguro, optimizado y confiable respaldado por formación en Ingeniería en Ciberseguridad.
+                    </p>
+                </div>
+            </div>
+
+            <a href="https://wa.me/56992740257?text=Hola%20Eduardo,%20quiero%20asesor%C3%ADa%20para%20elegir%20el%20mejor%20plan%20web%20para%20mi%20negocio" target="_blank" class="w-full py-3.5 px-4 rounded-2xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Hablar con el equipo por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal 3: Código QR para Escanear en Persona -->
+    <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'qrModal')">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl w-full max-w-xs p-6 text-center shadow-2xl animate-fade-in">
+            <div class="flex justify-end">
+                <button onclick="closeModal('qrModal')" class="p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h2 class="text-lg font-bold mb-1">Escanéame</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-5">Contacto directo a WhatsApp &bull; Caraboni Web Studio</p>
+            
+            <!-- Contenedor QR Blanco para máxima legibilidad de cámara -->
+            <div class="bg-white p-4 rounded-2xl border border-zinc-200 inline-block mb-4 shadow-inner">
+                <img id="qrImage" 
+                     src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://wa.me/56992740257" 
+                     alt="Código QR WhatsApp Eduardo Caraboni" 
+                     class="w-44 h-44 mx-auto"
+                     onerror="this.onerror=null; this.src='https://placehold.co/220x220/ffffff/000000?text=QR+%2B56992740257';">
+            </div>
+
+            <p class="font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-4">+56 9 9274 0257</p>
+            
+            <button onclick="copyToClipboard('https://wa.me/56992740257', 'Enlace directo de WhatsApp copiado')" class="w-full py-2.5 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-semibold transition-colors">
+                Copiar enlace directo
+            </button>
+        </div>
+    </div>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div class="px-4 py-2.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-xs font-semibold shadow-xl flex items-center gap-2 border border-zinc-800 dark:border-zinc-200">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+            <span id="toastMessage">Copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Vanilla Limpio -->
+    <script>
+        // Inicializar íconos Lucide al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        // Alternar Modo Oscuro / Modo Claro
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlEl.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Aplicar preferencia guardada si existe
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Gestión de Modales
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['servicesModal', 'qrModal'].forEach(closeModal);
+            }
+        });
+
+        // Copiar al portapapeles compatible con todos los navegadores e iframes
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast(message || 'Copiado al portapapeles');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente');
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        // Compartir perfil (Web Share API con fallback a copiar enlace)
+        function shareProfile() {
+            const shareData = {
+                title: 'Caraboni Web Studio | Eduardo Caraboni',
+                text: 'Diseño y Desarrollo Web a medida para tu negocio.',
+                url: window.location.href
+            };
+
+            if (navigator.share && window.location.protocol.startsWith('http')) {
+                navigator.share(shareData).catch(() => {
+                    copyToClipboard(window.location.href, 'Enlace del perfil copiado');
+                });
+            } else {
+                copyToClipboard(window.location.href, 'Enlace del perfil copiado');
+            }
+        }
+
+        // Mostrar notificación Toast
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
